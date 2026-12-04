@@ -1,0 +1,10 @@
+import { Link } from '@tanstack/react-router';
+import { ArrowUpRight, MapPin, Star, UserRound } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { countries, ratingOf, type Provider } from '@/lib/marketplace';
+import image0 from '@/assets/provider-0.asset.json';
+import image1 from '@/assets/provider-1.asset.json';
+import image2 from '@/assets/provider-2.asset.json';
+import image3 from '@/assets/provider-3.asset.json';
+export function providerImage(p:Provider) { if(p.image_url)return p.image_url; if(!p.is_demo)return null; const urls=[image0.url,image1.url,image2.url,image3.url];return urls[p.country_code==='PT'?1:p.country_code==='AO'?2:p.specialty.includes('Hidráulica')?3:0] ?? image0.url; }
+export function ProviderCard({provider:p}:{provider:Provider}) { const country=countries.find(c=>c.code===p.country_code); const image=providerImage(p);return <article className="provider-card"><div className="relative">{image?<img src={image} alt={p.display_name} className="provider-image" loading="lazy"/>:<div className="provider-image grid place-items-center"><UserRound className="size-16 text-muted-foreground"/></div>}{p.is_demo&&<span className="tag absolute left-3 top-3">Perfil demonstrativo</span>}</div><div className="p-5"><div className="flex items-center justify-between gap-2"><h3 className="font-bold text-base">{p.display_name}</h3><span className="text-xs flex items-center gap-1"><Star className="size-3.5 fill-rating text-rating"/>{ratingOf(p).toFixed(1)} <span className="text-muted-foreground">({p.reviews.length})</span></span></div><p className="text-secondary text-xs font-medium mt-2">{p.specialty}</p><p className="flex items-center gap-1.5 mt-3 text-xs text-muted-foreground"><MapPin className="size-3.5"/>{p.city}, {country?.name} <span className="ml-auto">{country?.flag}</span></p><p className="text-xs text-muted-foreground mt-3 line-clamp-2 leading-5 min-h-10">{p.description}</p><Button asChild variant="outline" className="mt-4 w-full"><Link to="/profissionais/$id" params={{id:p.id}}>Ver perfil <ArrowUpRight className="ml-auto"/></Link></Button></div></article>; }
